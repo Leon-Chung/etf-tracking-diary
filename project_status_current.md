@@ -300,9 +300,21 @@ env.py 連接 Base.metadata ✅
    upgrade head (ex. alembic upgrade head)✅
    (看到終端機這一行 Running upgrade 74d33540b2a9 -> d11ef0512479, remove description from etf info)
    代表 Alembic 已經真的把這次 Migration 套用到 PostgreSQL。 -->
-2026/09/10
-準備建立其他 app/crawlers/XXX(某卷商)/etf_info_XXXX.py(撈某卷商)卷商資料
-        ↓
+2026/09/18
+下一步開發方向
+核心搜尋功能 (Search) 與分層架構已完全建立完成。接下來想推進哪一個模組？
+
+方向 A：實現資料庫寫入 (Database / Save)
+
+  設定 SQLAlchemy Model，將搜尋到的 ETF 資訊寫入資料庫（如 SQLite 或 PostgreSQL）。
+
+方向 B：新增歷史價格與配息爬蟲
+
+  擴充 Service 與 Crawler，除了基本資料外，進一步抓取歷史 K 線或歷年配息紀錄。
+
+方向 C：編寫單元測試 (Unit Test)
+
+  使用 pytest 與 httpx 為 API、Service 與爬蟲編寫自動化測試。
 
 開始。
 
